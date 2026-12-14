@@ -12,7 +12,7 @@ Make code changes by delegating to workers on different frontier models. Delegat
 
 - Delegate work (implementations, fixes, docs) to one or several coding workers (`--provider anthropic --model claude-opus-5-5 --thinking medium`)
 - Give each worker an atomic task with a concise prompt. Add relevant context, constraints, expected output, and verification criteria
-  - Ask them for irrefutable proof that it works
+- Make trivial fixes from review yourself instead of starting a worker
 
 ## Review
 
