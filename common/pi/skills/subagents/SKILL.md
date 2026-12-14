@@ -23,7 +23,7 @@ Run `hc --skill` and `herdr-app --skill` once for their manuals, then:
 
 - Coding: `--provider anthropic --model claude-opus-5-5 --thinking medium`
 - Oracle: `--provider openai-codex --model gpt-6-astra --thinking xhigh`
-- Research and exploration: run both in parallel on high thinking
+- Broad research and exploration: run both in parallel on high thinking; use one for a narrow lookup
   - `--provider anthropic --model claude-opus-5-5`
   - `--provider openai-codex --model gpt-6.1-sol`
 - By default use `pi`; use the `codex` or `claude` CLIs only when specified

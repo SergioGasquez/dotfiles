@@ -188,7 +188,8 @@ flash encryption on a rig board.
    `flash` must exit 0. A monitor only ends at the timeout, so exit code 124 is expected for
    `monitor`. Flash and monitor in two commands: flashing time grows with the app size and is
    slow at the default 115200 baud on a `uart` port, so a short monitor timeout can stop the
-   flash. When you test
+   flash. `timeout 120` fits the `usb` port; on `uart`, add `--baud 921600` as `xtask` does, or
+   raise the timeout for a large app. When you test
    `flash --monitor` itself, give it the flash timeout plus the monitor time, and treat exit 124
    as a monitor end only if the log contains `Flashing has completed!`.
 4. Write outputs to `work/` and copy them back:

@@ -12,8 +12,8 @@ contains its software, electronics, mechanical design, and documentation.
 - `crimpdeq-firmware`: Rust firmware for sensing, calibration, power management, and BLE.
 - `crimpdeq-app`: Flutter client for BLE connection, calibration, measurements, and charts.
 - `crimpdeq-pcb`: canonical PCB, designed in tscircuit (`index.circuit.tsx`), and its PCBWay
-  fabrication package. The KiCad revisions (V1 to V3) live only at their release tags. Its nested
-  `AGENTS.md` contains mandatory PCB instructions.
+  fabrication package. The KiCad revisions (V1 to V3) live only at their release tags. Follow its
+  nested `AGENTS.md`.
 - `crimpdeq-case`: parametric OpenSCAD enclosure. Its nested `AGENTS.md` defines geometry
   invariants and validation.
 - `crimpdeq-book`: mdBook source for user, assembly, calibration, firmware, and PCB documentation.
@@ -33,7 +33,7 @@ contains its software, electronics, mechanical design, and documentation.
   fetched canonical remote's `main`; existing branches for the same task can continue.
 - Implementation requests grant standing permission to verify, commit the scoped changes, and
   push the task branches with `git push -u origin HEAD`, unless the user requests local-only work.
-  Verify that `origin` is the intended personal repository before publishing. This does not
+  Verify that `origin` is `crimpdeq/<repo>` before publishing. This does not
   authorize force-pushing, merging, releases, or PR creation.
 - Completion includes the affected project's checks below and fixes to regressions introduced by
   the change. Report local implementation, validation, commit, and push status separately;
@@ -41,7 +41,8 @@ contains its software, electronics, mechanical design, and documentation.
 
 ## Pull request review
 
-- After opening a PR, monitor it until Codex posts its review and CI finishes.
+- After opening a PR, monitor it until Codex posts its review and CI finishes. If Codex has not
+  responded 15 minutes after a review request, stop waiting and report the PR as awaiting review.
 - CI should be green and must not be broken by the PR. If a check fails, inspect its logs: fix failures caused by the PR, and report
   failures that also occur on `main` or are unrelated to the change instead of fixing them.
 - Address each Codex comment that is valid and within scope; reply on the ones left unaddressed
@@ -49,7 +50,7 @@ contains its software, electronics, mechanical design, and documentation.
 - Resolve review threads whose comments are already addressed by the current branch.
 - After pushing fixes, comment `@codex review` on the PR to retrigger the review, then repeat
   this loop until no addressable comments remain or Codex posts no new comments, and CI is not
-  broken by the PR.
+  broken by the PR. Stop after three review rounds and report the remaining comments.
 
 ## Version compatibility
 
