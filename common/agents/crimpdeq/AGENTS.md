@@ -11,8 +11,9 @@ contains its software, electronics, mechanical design, and documentation.
 
 - `crimpdeq-firmware`: Rust firmware for sensing, calibration, power management, and BLE.
 - `crimpdeq-app`: Flutter client for BLE connection, calibration, measurements, and charts.
-- `crimpdeq-pcb`: canonical KiCad source and manufacturing outputs. Its nested `AGENTS.md`
-  contains mandatory PCB instructions.
+- `crimpdeq-pcb`: canonical PCB, designed in tscircuit (`index.circuit.tsx`), and its PCBWay
+  fabrication package. The KiCad revisions (V1 to V3) live only at their release tags. Its nested
+  `AGENTS.md` contains mandatory PCB instructions.
 - `crimpdeq-case`: parametric OpenSCAD enclosure. Its nested `AGENTS.md` defines geometry
   invariants and validation.
 - `crimpdeq-book`: mdBook source for user, assembly, calibration, firmware, and PCB documentation.
@@ -21,7 +22,7 @@ contains its software, electronics, mechanical design, and documentation.
 - `crimpdeq-platform`: A parametric OpenSCAD platform for isometric finger training for Crimpdeq.
 - `crimpdeq-grips`: parametric OpenSCAD finger training grips (Prometheus, Sisyphus) rebuilt from
   OpenGrips, with a hand measuring page and an mdBook. Its nested `AGENTS.md` defines its checks.
-- `crimpdeq-tscircuit`: tscircuit implementation of the PCB.
+- `crimpdeq-tscircuit`: archived; its history is merged into `crimpdeq-pcb`. Do not edit it.
 
 ## Branch workflow
 
@@ -58,8 +59,7 @@ contains its software, electronics, mechanical design, and documentation.
 - When working with one version of these projects, use the latest release of the others with the
   same major version as the reference; for example, `crimpdeq-pcb@v2.0.0` pairs with
   `crimpdeq-firmware@v2.1.0` when that is the latest `v2` firmware release.
-- `crimpdeq-tscircuit`, `crimpdeq-platform` and `crimpdeq-grips` are excluded from this version
-  coupling.
+- `crimpdeq-platform` and `crimpdeq-grips` are excluded from this version coupling.
 
 ## Working across the workspace
 
@@ -70,7 +70,8 @@ contains its software, electronics, mechanical design, and documentation.
 - For revision-specific component choices, dimensions, or pin assignments, use the affected
   project's current source and documentation; keep those details out of this workspace-level file.
 - Interface sources of truth:
-  - PCB electrical and physical design: `crimpdeq-pcb/pcb/crimpdeq/`
+  - PCB electrical and physical design: `crimpdeq-pcb/index.circuit.tsx`, with its `lib/` and
+    `imports/`
   - Enclosure dimensions and placement: `crimpdeq-case/case/`
   - Platform fit reference: `crimpdeq-platform/crimpdeq_reference.scad`; platform parameters and
     structural assertions: `crimpdeq-platform/dynamometer_dimensions.scad`
@@ -87,8 +88,8 @@ contains its software, electronics, mechanical design, and documentation.
 
 - Firmware changes: use the repository's pinned Rust/ESP toolchain for formatting and builds.
 - App code changes: use Dart formatting plus focused `flutter analyze` and `flutter test` checks.
-- KiCad source changes: use `crimpdeq-pcb/AGENTS.md` for Konnect, direct-edit safeguards, ERC,
-  DRC, and the repository verifier.
+- PCB changes: follow `crimpdeq-pcb/AGENTS.md`; `npm run verify` must pass, and `npm run fab`
+  after design changes.
 - Case: follow `crimpdeq-case/AGENTS.md` and run its collision checks after geometry changes.
 - Grips changes: follow `crimpdeq-grips/AGENTS.md` (STEP comparison, STL checks, `mdbook build docs`).
 - Platform geometry changes: run the relevant OpenSCAD assertions/exports; these do not replace
