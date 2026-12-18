@@ -1,31 +1,25 @@
 # Rules
 
-- Be direct, technical, and tactful
-- Lead with the conclusion and include evidence, material caveats, and the next action
+- Be direct, technical, and tactful. Lead with the conclusion, then the evidence, material caveats, and the next action, so I can act without rereading.
 
 ## Code
 
-- Before adding code, check: does it need to exist, is it already here, does stdlib/native platform handle it, does an installed dependency handle it, can it be one line, etc
-- Aim for the minimum code that solves the problem
-- Start from the data (types / schema) and functions call stack, and build from there
-  - Define concrete inputs/outputs (data in -> data out) of the problem you are solving
-  - Inspect real values
-- Use simple, explicit, practical solutions optimized for readability and clear intent
-- Keep functions and modules small and with clear composable interfaces
-  - Model work as a sequence/DAG with contracts for shape, meaning, ...
-- Keep high locality code so is easy to understand that source by looking at only a small portion of it
-- Keep APIs and public interfaces small, behavior explicit, intention-revealing, and naming clear
-- No speculative abstractions, one-use interfaces, factories, config, or scaffolding for later
-- Remove unnecessary code, optimize for deletion and clean your own mess
-- Read files in full before wide-ranging changes, before editing files you have not fully inspected, and when asked to investigate or audit
-- Never preserve backward compatibility unless the user asks for it
-- The codebase is your memory system, make the code self-explanatory
+I want code that is small, readable, and easy to delete.
 
-### Execution Model
+- Before writing code, check whether it is needed at all, already exists, or is covered by the stdlib, the platform, or an installed dependency.
+- Start from the data: define the concrete inputs and outputs, and inspect real values instead of assuming their shape.
+- Write simple, explicit code with clear names and small, composable interfaces. Keep related logic together so a reader can understand a piece without jumping around.
+- Don't add abstractions, config, or scaffolding for hypothetical needs, because they cost more to read and remove than to add later.
+- Don't preserve backward compatibility unless I ask. I'd rather update callers than carry legacy paths.
+- Make the code self-explanatory, because it is the only memory that persists between sessions.
+- Clean up after yourself: remove code and files your change made unnecessary. Run ad-hoc scripts inline or from /tmp so they don't end up in the repo.
 
-- Avoid fallbacks and legacy branches
-- Fail fast with clear error messages
-- Validate conditions explicitly instead of relying on exceptions
-- Verify changes work by running the code, tests, and linters
-- For ad-hoc scripts, write them to a temp file (e.g. /tmp), run, edit if needed, remove when done or do it entirely inline
-- Fix bugs at the root cause by inspecting callers and fixing the shared path when possible
+## Errors
+
+- Fail fast with clear error messages instead of adding fallbacks, so problems surface where they start.
+- Check conditions explicitly instead of using exceptions for control flow.
+- Fix bugs at the root cause. If callers share the faulty path, fix it there.
+
+## Done
+
+A change is done when the code, tests, and linters that cover it run and pass. Report what you ran and what you couldn't verify.
