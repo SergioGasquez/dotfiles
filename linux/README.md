@@ -66,3 +66,20 @@ in Bash. The repository is installed at `$HOME/.dotfiles`.
    comm -12 <(pacman -Qq | sort) <(sort packages-to-delete) | paru --noconfirm -R -
    ```
 5. Continue with the [Linux and macOS setup](../README.md#linux-and-macos-setup).
+
+## DNS
+
+Use `systemd-resolved` so Tailscale MagicDNS and NetworkManager VPN split DNS
+(for example `~espressif.cn` on the Brno VPN) work together. Without it,
+Tailscale overwrites `/etc/resolv.conf` and VPN-only hostnames do not resolve.
+
+```bash
+sudo systemctl enable --now systemd-resolved
+sudo ln -sf /run/systemd/resolve/stub-resolv.conf /etc/resolv.conf
+sudo systemctl restart NetworkManager tailscaled
+```
+
+Check per-link DNS with `resolvectl dns`. If the DHCP-provided DNS servers are
+in `100.64.0.0/10`, Tailscale blocks them. In that case, set the connection's
+DNS to the router with
+`nmcli con mod "<connection>" ipv4.ignore-auto-dns yes ipv4.dns <router-ip>`.
