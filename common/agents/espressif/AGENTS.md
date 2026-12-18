@@ -1,45 +1,36 @@
 # Espressif development
 
-These instructions apply when working in an `esp-rs` repository, fork, or test project under this directory.
+These instructions apply to `esp-rs` repositories, forks, and test projects under this directory.
 
-## Repository location and publication
+## Branches and publishing
 
-- `esp-rs` repositories are direct children of `$HOME/Documents/Espressif/esp-rs`. Their expected remotes are `origin` for the personal fork and `upstream` for the canonical `esp-rs/<repo>` repository. Verify actual destinations before remote mutations; do not assume test projects use this arrangement.
-- Issue implementation requires a task branch, including dependency-only or lockfile-only changes. Use the branching reference in the `git` skill for creation or continuation; new esp-rs fork branches start from fetched `upstream/main`. Do not implement on `main`.
-- Issue implementation requests grant standing permission to verify, commit the scoped changes, and push the issue branch to the verified personal `origin`, unless the user requests local-only work. Audits, reviews, discussion, and naming-only requests do not authorize these mutations.
-- Push all created branches to `origin` with `git push -u origin HEAD`, never an unqualified push. Never push to `upstream/main`. This permission does not authorize force-pushing, merging, releases, or PR creation.
-- Report local implementation, validation, commit, and push status separately, including the issue branch. A local fix is not a pushed or merged fix; a blocked push does not erase completed local work.
+- `esp-rs` repositories live in `esp-rs/`, with `origin` as my fork and `upstream` as `esp-rs/<repo>`. Check the actual remotes before pushing, because test projects don't follow this layout.
+- Implement every issue on a task branch from a freshly fetched `upstream/main`, even for lockfile-only changes, following the `git` skill. `main` only mirrors upstream.
+- An implementation request lets you commit the scoped changes and push the branch with `git push -u origin HEAD`, unless I ask for local-only work. It doesn't cover force-pushing, merging, releases, opening PRs, or pushing to `upstream`, since those are visible to other maintainers. Audits, reviews, and discussions don't include commits or pushes.
+- Report implementation, checks, commit, and push status separately, so a local fix isn't mistaken for a pushed one.
 
-## Task context
+## References
 
-- For target-dependent behavior, identify the affected chip, board, enabled features, and toolchain.
-- For chip or peripheral behavior, verify assumptions against the relevant [Technical Reference Manual](https://www.espressif.com/en/support/documents/technical-documents). Use the [ESP-IDF documentation](https://docs.espressif.com/projects/esp-idf/en/latest/) and [implementation](https://github.com/espressif/esp-idf) as supporting references while accounting for differences from Rust.
-- For crates other than `esp-hal`, use the repository documentation and published API documentation on `docs.rs` as needed. Follow each repository's changelog policy for the change type. Include a PR number only when one exists; do not invent one or create a PR just to obtain it.
+- For chip or peripheral behavior, check the [Technical Reference Manual](https://www.espressif.com/en/support/documents/technical-documents). [ESP-IDF](https://github.com/espressif/esp-idf) and its [docs](https://docs.espressif.com/projects/esp-idf/en/latest/) are useful secondary references, but its C implementation may differ from Rust.
+- For espflash image formats, flashing, reset, and target detection, compare with [esptool](https://github.com/espressif/esptool) and its [docs](https://docs.espressif.com/projects/esptool/en/latest/).
+- Add a PR number to a changelog entry only once the PR exists.
 
 ## esp-hal
 
-- Use the current checkout's `documentation/DEVELOPER-GUIDELINES.md` for API/driver changes, feature gating, generated metadata, and documentation conventions. Technical references are under `documentation/`; published crate docs are at https://docs.espressif.com/projects/rust/.
-- Do not edit changelog files; changelog entries belong in the pull request description when preparing an authorized PR.
-- Preserve stable API compatibility. If a breaking change is required but not authorized, explain its impact and ask before implementing it.
-- When drafting a PR, suggesting one, or reviewing one, follow `.github/PULL_REQUEST_TEMPLATE.md` and the changelog section of `documentation/CONTRIBUTING.md`:
-  - Provide the `# Changelog` entries per crate (`Added`/`Changed`/`Fixed`/`Removed`, or `No changelog necessary.`).
-  - State explicitly whether a migration guide is needed. It is needed whenever user code must change; provide the `# Migration guide` section with `## <crate>/<area>` and a `### Title` per breaking change.
-  - In reviews, flag missing, wrong, or unnecessary changelog and migration guide entries.
-- When opening, suggesting, or reviewing a PR, state which HIL runs should be triggered, as `/hil` comment commands from `documentation/HIL-GUIDE.md`:
-  - Map the changed drivers to `hil-test/src/bin/*` binaries (or `hil-test-radio` for radio code) and to the affected chips, e.g. `/hil esp32c3 esp32s3 --tests spi, i2s`.
-  - Use `/hil quick` for small changes that are not chip-specific, and `/hil full` for cross-cutting changes such as interrupts, DMA, clocks, linker scripts, or `esp-metadata`.
-  - Say when no HIL run is needed, e.g. for docs-only or tooling-only changes.
-  - Posting the comment publishes it; suggest the command unless the user asks you to post it.
+- `documentation/DEVELOPER-GUIDELINES.md` covers API and driver changes, feature gating, generated metadata, and docs conventions.
+- Keep stable APIs compatible, because esp-hal is past 1.0. If a change has to break one, explain the impact and ask first.
+- Don't edit changelog files. esp-hal takes changelog and migration-guide entries from the PR description, as described in `.github/PULL_REQUEST_TEMPLATE.md` and `documentation/CONTRIBUTING.md`. When drafting or reviewing a PR, include those entries and say whether a migration guide is needed, which is whenever user code has to change.
 
 ## espflash
 
-- Compare behavior with [esptool](https://github.com/espressif/esptool) and its [chip-specific documentation](https://docs.espressif.com/projects/esptool/en/latest/) when useful, especially for image formats, flashing, reset behavior, and target detection.
-- Breaking changes are allowed only when the next release is a major version. `espflash` and `cargo-espflash` follow SemVer, and their public surface includes the `espflash` library API, CLI arguments and defaults, config files, and machine-readable output. Before implementing a breaking change, explain its impact and ask whether a major release is planned; prefer additive or deprecating alternatives. In reviews, flag unannounced breaking changes as blocking.
-- Run HIL tests when a change affects device interaction: flashing, connection, reset, stubs, target detection, chip support, eFuses, secure download mode, image formats, or monitoring. When opening, suggesting, or reviewing a PR, state which `/hil` command from `.github/HIL.md` should be triggered (`/hil quick`, `/hil <chips>` using `.github/hil-targets.json`, `/hil sdm`, or `/hil full`). Say when no HIL run is needed. Posting the comment publishes it; suggest the command unless the user asks you to post it.
+- `espflash` and `cargo-espflash` follow SemVer. Their public surface is the library API, CLI arguments and defaults, config files, and machine-readable output. The library's `cli` module (behind the default `cli` feature) is excluded: it only serves the two binaries and has no SemVer guarantees, so its Rust API can change in any release. Before a breaking change, explain the impact and ask whether a major release is planned, and prefer additive or deprecating alternatives. In reviews, a breaking change that wasn't announced is blocking.
 
-## Validation and completion
+## HIL runs
 
-- Implementation completion includes the documented checks for affected crate/chip/feature/toolchain combinations and fixes to regressions introduced by the change. Report unavailable coverage rather than implying exhaustive verification.
-- Runs on the remote Espressif HIL rig through `<chip>-hil` probe-rs presets are authorized without confirmation; follow the `hil-tests` skill.
-- Local hardware is available, but connection and operation are not implicitly authorized. Identify the exact board, chip, connection method, and physical setup; ask the user to connect it and confirm the requested operation. After confirmation, run the appropriate test, flash, or monitoring commands yourself.
-- Complete independent static review and safe build/test work while hardware validation is pending. Treat hardware-dependent behavior as unverified until tested on the relevant device.
+- When drafting, suggesting, or reviewing a PR, say which `/hil` command should run, or that none is needed. Use `documentation/HIL-GUIDE.md` in esp-hal and `.github/HIL.md` in espflash. Only suggest the command unless I ask you to post it, because posting it starts a public CI run.
+- Runs on the remote Espressif HIL rig through `<chip>-hil` probe-rs presets don't need confirmation. Follow the `hil-tests` skill.
+
+## Checks
+
+- A change is done when the documented checks pass for the affected crates, chips, features, and toolchains. Report what you couldn't cover.
+- Local hardware is available, but ask before using it, because it depends on the board and wiring I set up. Name the board, chip, and connection, wait for me to confirm, then run the commands yourself. Hardware-dependent behavior stays unverified until it runs on a device, but finish static review and builds while you wait.
