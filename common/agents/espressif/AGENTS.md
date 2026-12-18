@@ -23,7 +23,7 @@ These instructions apply to `esp-rs` repositories, forks, and test projects unde
 
 ## espflash
 
-- `espflash` and `cargo-espflash` follow SemVer. Their public surface is the library API, CLI arguments and defaults, config files, and machine-readable output. Before a breaking change, explain the impact and ask whether a major release is planned, and prefer additive or deprecating alternatives. In reviews, a breaking change that wasn't announced is blocking.
+- `espflash` and `cargo-espflash` follow SemVer. Their public surface is the library API, CLI arguments and defaults, config files, and machine-readable output. The library's `cli` module (behind the default `cli` feature) is excluded: it only serves the two binaries and has no SemVer guarantees, so its Rust API can change in any release. Before a breaking change, explain the impact and ask whether a major release is planned, and prefer additive or deprecating alternatives. In reviews, a breaking change that wasn't announced is blocking.
 
 ## HIL runs
 
