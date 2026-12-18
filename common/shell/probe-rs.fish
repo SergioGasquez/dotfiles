@@ -73,7 +73,7 @@ complete -c probe-rs -n "__fish_probe_rs_using_subcommand list" -l log-to-folder
 complete -c probe-rs -n "__fish_probe_rs_using_subcommand list" -s h -l help -d 'Print help (see more with \'--help\')'
 complete -c probe-rs -n "__fish_probe_rs_using_subcommand info" -l chip -x -a "(probe-rs complete chip-list '')"
 complete -c probe-rs -n "__fish_probe_rs_using_subcommand info" -l chip-description-path -r -F
-complete -c probe-rs -n "__fish_probe_rs_using_subcommand info" -l protocol -d 'Protocol used to connect to chip. Possible options: [swd, jtag]' -r
+complete -c probe-rs -n "__fish_probe_rs_using_subcommand info" -l protocol -d 'Protocol used to connect to chip. Possible options: [swd, jtag, cjtag]' -r
 complete -c probe-rs -n "__fish_probe_rs_using_subcommand info" -l probe -d 'Use this flag to select a specific probe in the list' -r
 complete -c probe-rs -n "__fish_probe_rs_using_subcommand info" -l speed -d 'The protocol speed in kHz' -r
 complete -c probe-rs -n "__fish_probe_rs_using_subcommand info" -l attach-timeout -d 'How long to wait for a busy probe, in seconds' -r
@@ -94,7 +94,7 @@ complete -c probe-rs -n "__fish_probe_rs_using_subcommand info" -s h -l help -d 
 complete -c probe-rs -n "__fish_probe_rs_using_subcommand reset" -l core -r
 complete -c probe-rs -n "__fish_probe_rs_using_subcommand reset" -l chip -x -a "(probe-rs complete chip-list '')"
 complete -c probe-rs -n "__fish_probe_rs_using_subcommand reset" -l chip-description-path -r -F
-complete -c probe-rs -n "__fish_probe_rs_using_subcommand reset" -l protocol -d 'Protocol used to connect to chip. Possible options: [swd, jtag]' -r
+complete -c probe-rs -n "__fish_probe_rs_using_subcommand reset" -l protocol -d 'Protocol used to connect to chip. Possible options: [swd, jtag, cjtag]' -r
 complete -c probe-rs -n "__fish_probe_rs_using_subcommand reset" -l probe -d 'Use this flag to select a specific probe in the list' -r
 complete -c probe-rs -n "__fish_probe_rs_using_subcommand reset" -l speed -d 'The protocol speed in kHz' -r
 complete -c probe-rs -n "__fish_probe_rs_using_subcommand reset" -l attach-timeout -d 'How long to wait for a busy probe, in seconds' -r
@@ -115,7 +115,7 @@ complete -c probe-rs -n "__fish_probe_rs_using_subcommand gdb" -l gdb-connection
 complete -c probe-rs -n "__fish_probe_rs_using_subcommand gdb" -l gdb -d 'Spawn gdb after starting the gdbserver.' -r
 complete -c probe-rs -n "__fish_probe_rs_using_subcommand gdb" -l chip -x -a "(probe-rs complete chip-list '')"
 complete -c probe-rs -n "__fish_probe_rs_using_subcommand gdb" -l chip-description-path -r -F
-complete -c probe-rs -n "__fish_probe_rs_using_subcommand gdb" -l protocol -d 'Protocol used to connect to chip. Possible options: [swd, jtag]' -r
+complete -c probe-rs -n "__fish_probe_rs_using_subcommand gdb" -l protocol -d 'Protocol used to connect to chip. Possible options: [swd, jtag, cjtag]' -r
 complete -c probe-rs -n "__fish_probe_rs_using_subcommand gdb" -l probe -d 'Use this flag to select a specific probe in the list' -r
 complete -c probe-rs -n "__fish_probe_rs_using_subcommand gdb" -l speed -d 'The protocol speed in kHz' -r
 complete -c probe-rs -n "__fish_probe_rs_using_subcommand gdb" -l attach-timeout -d 'How long to wait for a busy probe, in seconds' -r
@@ -134,7 +134,7 @@ complete -c probe-rs -n "__fish_probe_rs_using_subcommand gdb" -s h -l help -d '
 complete -c probe-rs -n "__fish_probe_rs_using_subcommand debug" -l core -r
 complete -c probe-rs -n "__fish_probe_rs_using_subcommand debug" -l chip -x -a "(probe-rs complete chip-list '')"
 complete -c probe-rs -n "__fish_probe_rs_using_subcommand debug" -l chip-description-path -r -F
-complete -c probe-rs -n "__fish_probe_rs_using_subcommand debug" -l protocol -d 'Protocol used to connect to chip. Possible options: [swd, jtag]' -r
+complete -c probe-rs -n "__fish_probe_rs_using_subcommand debug" -l protocol -d 'Protocol used to connect to chip. Possible options: [swd, jtag, cjtag]' -r
 complete -c probe-rs -n "__fish_probe_rs_using_subcommand debug" -l probe -d 'Use this flag to select a specific probe in the list' -r
 complete -c probe-rs -n "__fish_probe_rs_using_subcommand debug" -l speed -d 'The protocol speed in kHz' -r
 complete -c probe-rs -n "__fish_probe_rs_using_subcommand debug" -l attach-timeout -d 'How long to wait for a busy probe, in seconds' -r
@@ -168,7 +168,7 @@ complete -c probe-rs -n "__fish_probe_rs_using_subcommand debug" -l log-to-folde
 complete -c probe-rs -n "__fish_probe_rs_using_subcommand debug" -s h -l help -d 'Print help (see more with \'--help\')'
 complete -c probe-rs -n "__fish_probe_rs_using_subcommand download" -l chip -x -a "(probe-rs complete chip-list '')"
 complete -c probe-rs -n "__fish_probe_rs_using_subcommand download" -l chip-description-path -r -F
-complete -c probe-rs -n "__fish_probe_rs_using_subcommand download" -l protocol -d 'Protocol used to connect to chip. Possible options: [swd, jtag]' -r
+complete -c probe-rs -n "__fish_probe_rs_using_subcommand download" -l protocol -d 'Protocol used to connect to chip. Possible options: [swd, jtag, cjtag]' -r
 complete -c probe-rs -n "__fish_probe_rs_using_subcommand download" -l probe -d 'Use this flag to select a specific probe in the list' -r
 complete -c probe-rs -n "__fish_probe_rs_using_subcommand download" -l speed -d 'The protocol speed in kHz' -r
 complete -c probe-rs -n "__fish_probe_rs_using_subcommand download" -l attach-timeout -d 'How long to wait for a busy probe, in seconds' -r
@@ -223,7 +223,7 @@ complete -c probe-rs -n "__fish_probe_rs_using_subcommand download" -l log-to-fo
 complete -c probe-rs -n "__fish_probe_rs_using_subcommand download" -s h -l help -d 'Print help (see more with \'--help\')'
 complete -c probe-rs -n "__fish_probe_rs_using_subcommand verify" -l chip -x -a "(probe-rs complete chip-list '')"
 complete -c probe-rs -n "__fish_probe_rs_using_subcommand verify" -l chip-description-path -r -F
-complete -c probe-rs -n "__fish_probe_rs_using_subcommand verify" -l protocol -d 'Protocol used to connect to chip. Possible options: [swd, jtag]' -r
+complete -c probe-rs -n "__fish_probe_rs_using_subcommand verify" -l protocol -d 'Protocol used to connect to chip. Possible options: [swd, jtag, cjtag]' -r
 complete -c probe-rs -n "__fish_probe_rs_using_subcommand verify" -l probe -d 'Use this flag to select a specific probe in the list' -r
 complete -c probe-rs -n "__fish_probe_rs_using_subcommand verify" -l speed -d 'The protocol speed in kHz' -r
 complete -c probe-rs -n "__fish_probe_rs_using_subcommand verify" -l attach-timeout -d 'How long to wait for a busy probe, in seconds' -r
@@ -269,7 +269,7 @@ complete -c probe-rs -n "__fish_probe_rs_using_subcommand verify" -l log-to-fold
 complete -c probe-rs -n "__fish_probe_rs_using_subcommand verify" -s h -l help -d 'Print help (see more with \'--help\')'
 complete -c probe-rs -n "__fish_probe_rs_using_subcommand erase" -l chip -x -a "(probe-rs complete chip-list '')"
 complete -c probe-rs -n "__fish_probe_rs_using_subcommand erase" -l chip-description-path -r -F
-complete -c probe-rs -n "__fish_probe_rs_using_subcommand erase" -l protocol -d 'Protocol used to connect to chip. Possible options: [swd, jtag]' -r
+complete -c probe-rs -n "__fish_probe_rs_using_subcommand erase" -l protocol -d 'Protocol used to connect to chip. Possible options: [swd, jtag, cjtag]' -r
 complete -c probe-rs -n "__fish_probe_rs_using_subcommand erase" -l probe -d 'Use this flag to select a specific probe in the list' -r
 complete -c probe-rs -n "__fish_probe_rs_using_subcommand erase" -l speed -d 'The protocol speed in kHz' -r
 complete -c probe-rs -n "__fish_probe_rs_using_subcommand erase" -l attach-timeout -d 'How long to wait for a busy probe, in seconds' -r
@@ -293,7 +293,7 @@ complete -c probe-rs -n "__fish_probe_rs_using_subcommand run" -l skip-test -d '
 complete -c probe-rs -n "__fish_probe_rs_using_subcommand run" -s Z -d 'No-op, ignored. Flag only exists for CLI compatibility with libtest' -r
 complete -c probe-rs -n "__fish_probe_rs_using_subcommand run" -l chip -x -a "(probe-rs complete chip-list '')"
 complete -c probe-rs -n "__fish_probe_rs_using_subcommand run" -l chip-description-path -r -F
-complete -c probe-rs -n "__fish_probe_rs_using_subcommand run" -l protocol -d 'Protocol used to connect to chip. Possible options: [swd, jtag]' -r
+complete -c probe-rs -n "__fish_probe_rs_using_subcommand run" -l protocol -d 'Protocol used to connect to chip. Possible options: [swd, jtag, cjtag]' -r
 complete -c probe-rs -n "__fish_probe_rs_using_subcommand run" -l probe -d 'Use this flag to select a specific probe in the list' -r
 complete -c probe-rs -n "__fish_probe_rs_using_subcommand run" -l speed -d 'The protocol speed in kHz' -r
 complete -c probe-rs -n "__fish_probe_rs_using_subcommand run" -l attach-timeout -d 'How long to wait for a busy probe, in seconds' -r
@@ -337,7 +337,7 @@ block-if-full\t'Block (spin) if the buffer is full. Note that if the application
 complete -c probe-rs -n "__fish_probe_rs_using_subcommand run" -l rtt-up-channels -d 'RTT up channels to display' -r
 complete -c probe-rs -n "__fish_probe_rs_using_subcommand run" -l rtt-down-channel -d 'RTT down channel to use' -r
 complete -c probe-rs -n "__fish_probe_rs_using_subcommand run" -l stack-frame-limit -d 'Limit the number of stack frames to print' -r
-complete -c probe-rs -n "__fish_probe_rs_using_subcommand run" -l semihosting-file -d 'File name to expose via semihosting. Values ending with a slash expose the whole directory. By using `target=host` arguments the names can differ between the host and the target. TCP and UNIX domain socket connections are possible by exposing files of the form `tcp:hostname:port` or `unix:/some/path`. `file:/some/path` is valid for files too. If the target path starts with a `^` and ends with a `$` it\'s interpreted as a regular expression and captures are expanded in the host path (e.g. `--semihosting-file "^/(\\d).(\\d)$=/path$1/file$2.txt"`)' -r
+complete -c probe-rs -n "__fish_probe_rs_using_subcommand run" -l semihosting-file -d 'File name to expose via semihosting. Values ending with a slash expose the whole directory. By using `target=host` arguments the names can differ between the host and the target. TCP and UNIX domain socket connections are possible by exposing files of the form `tcp:hostname:port` or `unix:/some/path`, with an exact file name. `file:/some/path` is valid for files too. If the target path starts with a `^` and ends with a `$` it\'s interpreted as a regular expression and captures are expanded in the host path (e.g. `--semihosting-file "^/(\\d).(\\d)$=/path$1/file$2.txt"`). The host path must start with a directory. The target can read and write what you expose, but it cannot leave an exposed directory' -r
 complete -c probe-rs -n "__fish_probe_rs_using_subcommand run" -l log-file -d 'Location for log file for probe-rs\'s own debug output' -r -F
 complete -c probe-rs -n "__fish_probe_rs_using_subcommand run" -s r -l report -r -F
 complete -c probe-rs -n "__fish_probe_rs_using_subcommand run" -l host -d 'Remote host to connect to' -r
@@ -374,7 +374,7 @@ complete -c probe-rs -n "__fish_probe_rs_using_subcommand run" -l log-to-folder 
 complete -c probe-rs -n "__fish_probe_rs_using_subcommand run" -s h -l help -d 'Print help (see more with \'--help\')'
 complete -c probe-rs -n "__fish_probe_rs_using_subcommand attach" -l chip -x -a "(probe-rs complete chip-list '')"
 complete -c probe-rs -n "__fish_probe_rs_using_subcommand attach" -l chip-description-path -r -F
-complete -c probe-rs -n "__fish_probe_rs_using_subcommand attach" -l protocol -d 'Protocol used to connect to chip. Possible options: [swd, jtag]' -r
+complete -c probe-rs -n "__fish_probe_rs_using_subcommand attach" -l protocol -d 'Protocol used to connect to chip. Possible options: [swd, jtag, cjtag]' -r
 complete -c probe-rs -n "__fish_probe_rs_using_subcommand attach" -l probe -d 'Use this flag to select a specific probe in the list' -r
 complete -c probe-rs -n "__fish_probe_rs_using_subcommand attach" -l speed -d 'The protocol speed in kHz' -r
 complete -c probe-rs -n "__fish_probe_rs_using_subcommand attach" -l attach-timeout -d 'How long to wait for a busy probe, in seconds' -r
@@ -415,7 +415,7 @@ block-if-full\t'Block (spin) if the buffer is full. Note that if the application
 complete -c probe-rs -n "__fish_probe_rs_using_subcommand attach" -l rtt-up-channels -d 'RTT up channels to display' -r
 complete -c probe-rs -n "__fish_probe_rs_using_subcommand attach" -l rtt-down-channel -d 'RTT down channel to use' -r
 complete -c probe-rs -n "__fish_probe_rs_using_subcommand attach" -l stack-frame-limit -d 'Limit the number of stack frames to print' -r
-complete -c probe-rs -n "__fish_probe_rs_using_subcommand attach" -l semihosting-file -d 'File name to expose via semihosting. Values ending with a slash expose the whole directory. By using `target=host` arguments the names can differ between the host and the target. TCP and UNIX domain socket connections are possible by exposing files of the form `tcp:hostname:port` or `unix:/some/path`. `file:/some/path` is valid for files too. If the target path starts with a `^` and ends with a `$` it\'s interpreted as a regular expression and captures are expanded in the host path (e.g. `--semihosting-file "^/(\\d).(\\d)$=/path$1/file$2.txt"`)' -r
+complete -c probe-rs -n "__fish_probe_rs_using_subcommand attach" -l semihosting-file -d 'File name to expose via semihosting. Values ending with a slash expose the whole directory. By using `target=host` arguments the names can differ between the host and the target. TCP and UNIX domain socket connections are possible by exposing files of the form `tcp:hostname:port` or `unix:/some/path`, with an exact file name. `file:/some/path` is valid for files too. If the target path starts with a `^` and ends with a `$` it\'s interpreted as a regular expression and captures are expanded in the host path (e.g. `--semihosting-file "^/(\\d).(\\d)$=/path$1/file$2.txt"`). The host path must start with a directory. The target can read and write what you expose, but it cannot leave an exposed directory' -r
 complete -c probe-rs -n "__fish_probe_rs_using_subcommand attach" -l log-file -d 'Location for log file for probe-rs\'s own debug output' -r -F
 complete -c probe-rs -n "__fish_probe_rs_using_subcommand attach" -s r -l report -r -F
 complete -c probe-rs -n "__fish_probe_rs_using_subcommand attach" -l host -d 'Remote host to connect to' -r
@@ -440,7 +440,7 @@ complete -c probe-rs -n "__fish_probe_rs_using_subcommand attach" -s h -l help -
 complete -c probe-rs -n "__fish_probe_rs_using_subcommand trace" -l core -r
 complete -c probe-rs -n "__fish_probe_rs_using_subcommand trace" -l chip -x -a "(probe-rs complete chip-list '')"
 complete -c probe-rs -n "__fish_probe_rs_using_subcommand trace" -l chip-description-path -r -F
-complete -c probe-rs -n "__fish_probe_rs_using_subcommand trace" -l protocol -d 'Protocol used to connect to chip. Possible options: [swd, jtag]' -r
+complete -c probe-rs -n "__fish_probe_rs_using_subcommand trace" -l protocol -d 'Protocol used to connect to chip. Possible options: [swd, jtag, cjtag]' -r
 complete -c probe-rs -n "__fish_probe_rs_using_subcommand trace" -l probe -d 'Use this flag to select a specific probe in the list' -r
 complete -c probe-rs -n "__fish_probe_rs_using_subcommand trace" -l speed -d 'The protocol speed in kHz' -r
 complete -c probe-rs -n "__fish_probe_rs_using_subcommand trace" -l attach-timeout -d 'How long to wait for a busy probe, in seconds' -r
@@ -458,7 +458,7 @@ complete -c probe-rs -n "__fish_probe_rs_using_subcommand trace" -s h -l help -d
 complete -c probe-rs -n "__fish_probe_rs_using_subcommand itm; and not __fish_seen_subcommand_from memory swo help" -l core -r
 complete -c probe-rs -n "__fish_probe_rs_using_subcommand itm; and not __fish_seen_subcommand_from memory swo help" -l chip -x -a "(probe-rs complete chip-list '')"
 complete -c probe-rs -n "__fish_probe_rs_using_subcommand itm; and not __fish_seen_subcommand_from memory swo help" -l chip-description-path -r -F
-complete -c probe-rs -n "__fish_probe_rs_using_subcommand itm; and not __fish_seen_subcommand_from memory swo help" -l protocol -d 'Protocol used to connect to chip. Possible options: [swd, jtag]' -r
+complete -c probe-rs -n "__fish_probe_rs_using_subcommand itm; and not __fish_seen_subcommand_from memory swo help" -l protocol -d 'Protocol used to connect to chip. Possible options: [swd, jtag, cjtag]' -r
 complete -c probe-rs -n "__fish_probe_rs_using_subcommand itm; and not __fish_seen_subcommand_from memory swo help" -l probe -d 'Use this flag to select a specific probe in the list' -r
 complete -c probe-rs -n "__fish_probe_rs_using_subcommand itm; and not __fish_seen_subcommand_from memory swo help" -l speed -d 'The protocol speed in kHz' -r
 complete -c probe-rs -n "__fish_probe_rs_using_subcommand itm; and not __fish_seen_subcommand_from memory swo help" -l attach-timeout -d 'How long to wait for a busy probe, in seconds' -r
@@ -522,7 +522,7 @@ complete -c probe-rs -n "__fish_probe_rs_using_subcommand chip; and __fish_seen_
 complete -c probe-rs -n "__fish_probe_rs_using_subcommand chip; and __fish_seen_subcommand_from help" -f -a "help" -d 'Print this message or the help of the given subcommand(s)'
 complete -c probe-rs -n "__fish_probe_rs_using_subcommand benchmark" -l chip -x -a "(probe-rs complete chip-list '')"
 complete -c probe-rs -n "__fish_probe_rs_using_subcommand benchmark" -l chip-description-path -r -F
-complete -c probe-rs -n "__fish_probe_rs_using_subcommand benchmark" -l protocol -d 'Protocol used to connect to chip. Possible options: [swd, jtag]' -r
+complete -c probe-rs -n "__fish_probe_rs_using_subcommand benchmark" -l protocol -d 'Protocol used to connect to chip. Possible options: [swd, jtag, cjtag]' -r
 complete -c probe-rs -n "__fish_probe_rs_using_subcommand benchmark" -l probe -d 'Use this flag to select a specific probe in the list' -r
 complete -c probe-rs -n "__fish_probe_rs_using_subcommand benchmark" -l speed -d 'The protocol speed in kHz' -r
 complete -c probe-rs -n "__fish_probe_rs_using_subcommand benchmark" -l attach-timeout -d 'How long to wait for a busy probe, in seconds' -r
@@ -549,7 +549,7 @@ complete -c probe-rs -n "__fish_probe_rs_using_subcommand profile; and not __fis
 complete -c probe-rs -n "__fish_probe_rs_using_subcommand profile; and not __fish_seen_subcommand_from flat callstack help" -s Z -d 'No-op, ignored. Flag only exists for CLI compatibility with libtest' -r
 complete -c probe-rs -n "__fish_probe_rs_using_subcommand profile; and not __fish_seen_subcommand_from flat callstack help" -l chip -x -a "(probe-rs complete chip-list '')"
 complete -c probe-rs -n "__fish_probe_rs_using_subcommand profile; and not __fish_seen_subcommand_from flat callstack help" -l chip-description-path -r -F
-complete -c probe-rs -n "__fish_probe_rs_using_subcommand profile; and not __fish_seen_subcommand_from flat callstack help" -l protocol -d 'Protocol used to connect to chip. Possible options: [swd, jtag]' -r
+complete -c probe-rs -n "__fish_probe_rs_using_subcommand profile; and not __fish_seen_subcommand_from flat callstack help" -l protocol -d 'Protocol used to connect to chip. Possible options: [swd, jtag, cjtag]' -r
 complete -c probe-rs -n "__fish_probe_rs_using_subcommand profile; and not __fish_seen_subcommand_from flat callstack help" -l probe -d 'Use this flag to select a specific probe in the list' -r
 complete -c probe-rs -n "__fish_probe_rs_using_subcommand profile; and not __fish_seen_subcommand_from flat callstack help" -l speed -d 'The protocol speed in kHz' -r
 complete -c probe-rs -n "__fish_probe_rs_using_subcommand profile; and not __fish_seen_subcommand_from flat callstack help" -l attach-timeout -d 'How long to wait for a busy probe, in seconds' -r
@@ -593,7 +593,7 @@ block-if-full\t'Block (spin) if the buffer is full. Note that if the application
 complete -c probe-rs -n "__fish_probe_rs_using_subcommand profile; and not __fish_seen_subcommand_from flat callstack help" -l rtt-up-channels -d 'RTT up channels to display' -r
 complete -c probe-rs -n "__fish_probe_rs_using_subcommand profile; and not __fish_seen_subcommand_from flat callstack help" -l rtt-down-channel -d 'RTT down channel to use' -r
 complete -c probe-rs -n "__fish_probe_rs_using_subcommand profile; and not __fish_seen_subcommand_from flat callstack help" -l stack-frame-limit -d 'Limit the number of stack frames to print' -r
-complete -c probe-rs -n "__fish_probe_rs_using_subcommand profile; and not __fish_seen_subcommand_from flat callstack help" -l semihosting-file -d 'File name to expose via semihosting. Values ending with a slash expose the whole directory. By using `target=host` arguments the names can differ between the host and the target. TCP and UNIX domain socket connections are possible by exposing files of the form `tcp:hostname:port` or `unix:/some/path`. `file:/some/path` is valid for files too. If the target path starts with a `^` and ends with a `$` it\'s interpreted as a regular expression and captures are expanded in the host path (e.g. `--semihosting-file "^/(\\d).(\\d)$=/path$1/file$2.txt"`)' -r
+complete -c probe-rs -n "__fish_probe_rs_using_subcommand profile; and not __fish_seen_subcommand_from flat callstack help" -l semihosting-file -d 'File name to expose via semihosting. Values ending with a slash expose the whole directory. By using `target=host` arguments the names can differ between the host and the target. TCP and UNIX domain socket connections are possible by exposing files of the form `tcp:hostname:port` or `unix:/some/path`, with an exact file name. `file:/some/path` is valid for files too. If the target path starts with a `^` and ends with a `$` it\'s interpreted as a regular expression and captures are expanded in the host path (e.g. `--semihosting-file "^/(\\d).(\\d)$=/path$1/file$2.txt"`). The host path must start with a directory. The target can read and write what you expose, but it cannot leave an exposed directory' -r
 complete -c probe-rs -n "__fish_probe_rs_using_subcommand profile; and not __fish_seen_subcommand_from flat callstack help" -l duration -d 'Duration of profile in seconds' -r
 complete -c probe-rs -n "__fish_probe_rs_using_subcommand profile; and not __fish_seen_subcommand_from flat callstack help" -l log-file -d 'Location for log file for probe-rs\'s own debug output' -r -F
 complete -c probe-rs -n "__fish_probe_rs_using_subcommand profile; and not __fish_seen_subcommand_from flat callstack help" -s r -l report -r -F
@@ -674,7 +674,7 @@ complete -c probe-rs -n "__fish_probe_rs_using_subcommand serve" -s h -l help -d
 complete -c probe-rs -n "__fish_probe_rs_using_subcommand read" -l core -r
 complete -c probe-rs -n "__fish_probe_rs_using_subcommand read" -l chip -x -a "(probe-rs complete chip-list '')"
 complete -c probe-rs -n "__fish_probe_rs_using_subcommand read" -l chip-description-path -r -F
-complete -c probe-rs -n "__fish_probe_rs_using_subcommand read" -l protocol -d 'Protocol used to connect to chip. Possible options: [swd, jtag]' -r
+complete -c probe-rs -n "__fish_probe_rs_using_subcommand read" -l protocol -d 'Protocol used to connect to chip. Possible options: [swd, jtag, cjtag]' -r
 complete -c probe-rs -n "__fish_probe_rs_using_subcommand read" -l probe -d 'Use this flag to select a specific probe in the list' -r
 complete -c probe-rs -n "__fish_probe_rs_using_subcommand read" -l speed -d 'The protocol speed in kHz' -r
 complete -c probe-rs -n "__fish_probe_rs_using_subcommand read" -l attach-timeout -d 'How long to wait for a busy probe, in seconds' -r
@@ -697,7 +697,7 @@ complete -c probe-rs -n "__fish_probe_rs_using_subcommand read" -s h -l help -d 
 complete -c probe-rs -n "__fish_probe_rs_using_subcommand write" -l core -r
 complete -c probe-rs -n "__fish_probe_rs_using_subcommand write" -l chip -x -a "(probe-rs complete chip-list '')"
 complete -c probe-rs -n "__fish_probe_rs_using_subcommand write" -l chip-description-path -r -F
-complete -c probe-rs -n "__fish_probe_rs_using_subcommand write" -l protocol -d 'Protocol used to connect to chip. Possible options: [swd, jtag]' -r
+complete -c probe-rs -n "__fish_probe_rs_using_subcommand write" -l protocol -d 'Protocol used to connect to chip. Possible options: [swd, jtag, cjtag]' -r
 complete -c probe-rs -n "__fish_probe_rs_using_subcommand write" -l probe -d 'Use this flag to select a specific probe in the list' -r
 complete -c probe-rs -n "__fish_probe_rs_using_subcommand write" -l speed -d 'The protocol speed in kHz' -r
 complete -c probe-rs -n "__fish_probe_rs_using_subcommand write" -l attach-timeout -d 'How long to wait for a busy probe, in seconds' -r
@@ -773,7 +773,7 @@ complete -c probe-rs -n "__fish_probe_rs_using_subcommand mi; and __fish_seen_su
 complete -c probe-rs -n "__fish_probe_rs_using_subcommand mi; and __fish_seen_subcommand_from meta" -s h -l help -d 'Print help (see more with \'--help\')'
 complete -c probe-rs -n "__fish_probe_rs_using_subcommand mi; and __fish_seen_subcommand_from info" -l chip -x -a "(probe-rs complete chip-list '')"
 complete -c probe-rs -n "__fish_probe_rs_using_subcommand mi; and __fish_seen_subcommand_from info" -l chip-description-path -r -F
-complete -c probe-rs -n "__fish_probe_rs_using_subcommand mi; and __fish_seen_subcommand_from info" -l protocol -d 'Protocol used to connect to chip. Possible options: [swd, jtag]' -r
+complete -c probe-rs -n "__fish_probe_rs_using_subcommand mi; and __fish_seen_subcommand_from info" -l protocol -d 'Protocol used to connect to chip. Possible options: [swd, jtag, cjtag]' -r
 complete -c probe-rs -n "__fish_probe_rs_using_subcommand mi; and __fish_seen_subcommand_from info" -l probe -d 'Use this flag to select a specific probe in the list' -r
 complete -c probe-rs -n "__fish_probe_rs_using_subcommand mi; and __fish_seen_subcommand_from info" -l speed -d 'The protocol speed in kHz' -r
 complete -c probe-rs -n "__fish_probe_rs_using_subcommand mi; and __fish_seen_subcommand_from info" -l attach-timeout -d 'How long to wait for a busy probe, in seconds' -r
