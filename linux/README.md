@@ -82,8 +82,18 @@ Run `xlsclients` to list the apps still using XWayland.
 
 `xdg-desktop-portal-gnome` handles screen sharing (OBS, browser meetings) and
 file pickers. `ydotool` replaces `xdotool` for scripted typing and clicks. Its
-daemon needs write access to `/dev/uinput`; start it with
-`systemctl --user enable --now ydotool`.
+daemon needs write access to `/dev/uinput`. Instead of joining the `input`
+group, which would also allow reading every keyboard and mouse, grant the
+logged-in user access to `/dev/uinput` only and load `uinput` at boot:
+
+```bash
+sudo install -m 644 udev/70-uinput-uaccess.rules /etc/udev/rules.d/
+sudo install -m 644 modules-load.d/uinput.conf /etc/modules-load.d/
+sudo modprobe uinput
+sudo udevadm control --reload
+sudo udevadm trigger --action=change --sysname-match=uinput
+systemctl --user enable --now ydotool
+```
 
 ## DNS
 

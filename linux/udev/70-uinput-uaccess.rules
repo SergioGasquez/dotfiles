@@ -1,0 +1,4 @@
+# Let the logged-in user write /dev/uinput (for ydotoold) without joining the
+# input group, which would also allow reading every input device.
+# Must sort before 73-seat-late.rules, which applies the uaccess tag.
+KERNEL=="uinput", SUBSYSTEM=="misc", TAG+="uaccess", OPTIONS+="static_node=uinput"
