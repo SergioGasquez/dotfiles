@@ -20,8 +20,12 @@ end
 
 # Runs from the dotfiles.upup launch agent at login and every hour, and calls
 # upup_auto once per day. Without a network it leaves the day unmarked, so the
-# next check tries again.
+# next check tries again. The media server only runs it from 04:00 to 06:59,
+# because it can restart the media apps.
 function upup_daily
+    if functions -q media_server_update
+        string match -qr '^0[456]$' (date +%H); or return 0
+    end
     set -l stamp ~/.local/state/upup/last-run
     set -l today (date +%F)
     test "$(cat $stamp 2>/dev/null)" = $today; and return

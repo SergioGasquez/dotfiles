@@ -61,7 +61,9 @@ updates what needs no password: Homebrew formulae (herdr included), cargo
 crates, rustup, espup, Pi, and uv tools. On the media server it also runs
 `media_server_update` from
 [dotfiles-media_server](https://github.com/SergioGasquez/dotfiles-media_server),
-which updates the media apps, including their casks. Other casks are left out
+which updates the media apps, including their casks. That can restart them, so
+the media server only runs the job from 04:00 to 06:59 and skips the day if it is
+off or offline then. Other casks are left out
 because they can ask for the password or quit their app, and T3 Code and Codex
 because updating them can interrupt running agent sessions. If cask updates are
 ready or a step failed, a dialog asks what to do and closes after 12 hours
@@ -81,6 +83,8 @@ This starts the first run right away. Check the agent with
 rm -f ~/.local/state/upup/last-run
 launchctl kickstart "gui/$(id -u)/dotfiles.upup"
 ```
+
+On the media server, outside those hours, run `upup_auto` in Fish instead.
 
 To turn it off, run `launchctl bootout "gui/$(id -u)/dotfiles.upup"` and
 `launchctl disable "gui/$(id -u)/dotfiles.upup"`.
