@@ -75,5 +75,7 @@ vlc-plugin-ffmpeg
 wget
 wireshark-qt
 wl-clipboard
+xdg-desktop-portal-gnome
+ydotool
 zed-preview-bin
 zram-generator
