@@ -8,7 +8,7 @@
     "debug.allowBreakpointsEverywhere": true,
     "diffEditor.ignoreTrimWhitespace": true,
     "editor.inlineSuggest.enabled": true,
-    "editor.fontFamily": "Consolas, 'Courier New', monospace",
+    "editor.fontFamily": "Consolas, Menlo, 'Courier New', monospace",
     "editor.formatOnSaveMode": "file",
     "editor.formatOnType": true,
     "editor.formatOnPaste": true,
