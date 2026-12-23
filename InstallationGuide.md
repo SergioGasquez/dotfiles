@@ -107,6 +107,8 @@ pacstrap -K /mnt base base-devel linux linux-firmware \
    ```bash
    systemctl enable NetworkManager
    ```
+   Do not enable `dhcpcd` as well. Both would manage the same interface, and
+   `dhcpcd` overwrites `/etc/resolv.conf`.
 7. Recreate the initramfs and set the root password:
    ```bash
    mkinitcpio -P
@@ -177,6 +179,12 @@ pacstrap -K /mnt base base-devel linux linux-firmware \
 - Settings > Multitasking > Multi-Monitor > Workspaces on all displays.
 - Settings > Keyboard Shortcuts > set **Switch windows** to `Alt+Tab`.
 - Add `Ctrl+Alt+T` as a shortcut for `ghostty`.
+
+#### SSD TRIM
+
+```bash
+sudo systemctl enable --now fstrim.timer
+```
 
 #### Bluetooth
 

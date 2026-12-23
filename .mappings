@@ -21,6 +21,7 @@
 "common/zed/tasks.json" = "$APPDATA/Zed/tasks.json"
 # VS Code
 "common/vscode/keybindings.json" = "$APPDATA/Code/User/keybindings.json"
+"common/cursor/tasks.json" = "$APPDATA/Code/User/tasks.json"
 
 [linux]
 # Fish
@@ -56,7 +57,7 @@
 # Cursor
 "common/cursor/settings.json" = "$HOME/.config/Cursor/User/settings.json"
 "common/cursor/keybindings.json" = "$HOME/.config/Cursor/User/keybindings.json"
-"common/cursor/tasks.json" = "$HOME/.config/Cursor/User/tasks.json"
+"common/cursor/tasks.json" = ["$HOME/.config/Cursor/User/tasks.json", "$HOME/.config/Code/User/tasks.json"]
 # VS Code
 "common/vscode/keybindings.json" = "$HOME/.config/Code/User/keybindings.json"
 
@@ -94,6 +95,6 @@
 # Cursor
 "common/cursor/settings.json" = "$HOME/Library/Application Support/Cursor/User/settings.json"
 "common/cursor/keybindings.json" = "$HOME/Library/Application Support/Cursor/User/keybindings.json"
-"common/cursor/tasks.json" = "$HOME/Library/Application Support/Cursor/User/tasks.json"
+"common/cursor/tasks.json" = ["$HOME/Library/Application Support/Cursor/User/tasks.json", "$HOME/Library/Application Support/Code/User/tasks.json"]
 # VS Code
 "common/vscode/keybindings.json" = "$HOME/Library/Application Support/Code/User/keybindings.json"
