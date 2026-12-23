@@ -57,7 +57,7 @@ selected in [`settings.json`](settings.json).
 
 ## Model
 
-The default is `anthropic/claude-opus-5-5` with high thinking, through the
+The default is `anthropic/claude-opus-5-6` with high thinking, through the
 Claude subscription (see `pi-anthropic-auth` below), so a plain
 `pi --session <file>` (as Herdr runs to restore a pane) resumes on Claude.
 
