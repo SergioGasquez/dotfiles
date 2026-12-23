@@ -102,8 +102,8 @@ systemctl --user enable --now ydotool
 reboot.
 
 `upup.timer` runs `upup_auto` once a day, catching up at boot if the machine
-was off. It updates the tools that need no root: cargo crates, rustup, espup,
-Pi, uv tools, and herdr. T3 Code and Codex are left out, because their updates
+was off. It pulls and links the dotfiles the same way, then updates the tools
+that need no root: cargo crates, rustup, espup, Pi, uv tools, and herdr. T3 Code and Codex are left out, because their updates
 restart background services and can interrupt running agent sessions. It then
 checks for repo and AUR updates (`checkupdates` from `pacman-contrib` and
 `paru -Qua`). If there are updates, failures, or a pending reboot, it shows a

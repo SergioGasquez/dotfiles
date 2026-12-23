@@ -5,6 +5,7 @@
 
 # Shared steps (__upup_step, upup_tools, upup_apps) live in conf.d/upup.fish
 function upup
+    __upup_step dotfiles upup_dotfiles
     __upup_step brew-update brew update
     __upup_step brew-upgrade brew upgrade --yes
     # Defined by dotfiles-media_server on the media server host.

@@ -18,6 +18,24 @@ function __upup_yes
     yes | $argv
 end
 
+# Fast-forwards ~/.dotfiles to origin/main and applies it. Most targets are
+# symlinks, so the pull applies content changes; `dot link` adds new mappings
+# and systemd picks up changed user units. Refuses to run off main and never
+# merges, so local work is left alone. Changes to upup itself take effect in
+# the next shell.
+function upup_dotfiles
+    set -l repo ~/.dotfiles
+    if test "$(git -C $repo branch --show-current)" != main
+        echo "dotfiles: $repo is not on main, skipping"
+        return 1
+    end
+    git -C $repo pull --ff-only --no-rebase origin main; or return
+    dot link; or return
+    if type -q systemctl
+        systemctl --user daemon-reload
+    end
+end
+
 # User-level tools that update without root or a terminal, so the timer can
 # run them unattended. Tools that are not installed are skipped.
 function upup_tools

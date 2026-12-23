@@ -2,6 +2,7 @@
 # Arch Linux
 # Shared steps (__upup_step, upup_tools, upup_apps) live in conf.d/upup.fish
 function upup
+    __upup_step dotfiles upup_dotfiles
     __upup_step paru paru -Syu --devel --sudoloop --noconfirm
     __upup_step orphans paru --clean --sudoloop --noconfirm
     type -q npm; and __upup_step npm sudo npm update -g
@@ -14,10 +15,11 @@ function upup
     __upup_summary
 end
 
-# Runs from upup.timer: updates the user-level tools, then notifies about
-# pending system updates, failures, or a needed reboot. Clicking "Run upup"
-# opens Ghostty with the full interactive upup, which asks for sudo.
+# Runs from upup.timer: pulls the dotfiles, updates the user-level tools, then
+# notifies about pending system updates, failures, or a needed reboot. Clicking
+# "Run upup" opens Ghostty with the full interactive upup, which asks for sudo.
 function upup_auto
+    __upup_step dotfiles upup_dotfiles
     upup_tools
     set -l failed $__upup_failed
     set -e __upup_failed

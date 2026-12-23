@@ -62,9 +62,12 @@ repository root:
 
 ### Updates
 
-Run `upup` in Fish to update everything. On Linux it updates pacman and AUR
-packages (paru), removes orphaned dependencies, and updates global npm packages
-and firmware (fwupd). On macOS it updates Homebrew packages. On both it then
+Run `upup` in Fish to update everything. It first fast-forwards
+`~/.dotfiles` from `origin/main` (only on `main`, never merging local work),
+runs `dot link` for new mappings, and reloads systemd user units. Changes to
+`upup` itself apply from the next shell. On Linux it then updates pacman and
+AUR packages (paru), removes orphaned dependencies, and updates global npm
+packages and firmware (fwupd). On macOS it updates Homebrew packages. On both it then
 updates the cargo crates, rustup, espup, Pi and its extensions, uv tools,
 herdr, T3 Code, and Codex, and regenerates the Fish completions. Every step
 runs even if an earlier one fails, and the failed steps are listed at the end.
