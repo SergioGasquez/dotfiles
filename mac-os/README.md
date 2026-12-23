@@ -2,7 +2,7 @@
 Dotfiles for macOS environment.
 
 - Terminal:
-  - [Warp](https://www.warp.dev/) and [Ghostty](https://ghostty.org/) as terminals
+  - [Ghostty](https://ghostty.org/) as terminal
   - Fish as shell
 
 ![Terminal](assets/terminal.png)
@@ -19,7 +19,7 @@ Ghostty's default macOS shortcuts already use `Cmd` (for example `Cmd+C`,
 edits to a running session with `herdr server reload-config`.
 
 - IDE:
-  - [Zed](https://zed.dev/) as the default IDE, with [Cursor](https://www.cursor.com/) also installed
+  - [Zed](https://zed.dev/) as the default IDE
   - Terminal is also using Starship and Fish
 
 ![Cursor and Zed](assets/vscode.png)
