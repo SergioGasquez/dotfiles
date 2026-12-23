@@ -17,3 +17,8 @@ up = "update"
 rr = "run --release"
 sem = "semver-checks check-release"
 s = "sort"
+
+# Fetch with the system git; a cargo-update built without TLS can't check
+# crates installed from git otherwise
+[net]
+git-fetch-with-cli = true
