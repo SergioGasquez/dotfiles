@@ -17,6 +17,7 @@ dsview
 fish
 flutter-bin
 freecad
+fwupd
 fzf
 gcc
 git
@@ -43,6 +44,7 @@ npm
 ntfs-3g
 obs-studio
 openvpn
+pacman-contrib
 paru
 pulseview
 python

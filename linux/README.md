@@ -95,6 +95,30 @@ sudo udevadm trigger --action=change --sysname-match=uinput
 systemctl --user enable --now ydotool
 ```
 
+## Updates
+
+`upup` (see [Updates](../README.md#updates)) also lists `.pacnew` and
+`.pacsave` files to merge with `pacdiff`, and says when a kernel update needs a
+reboot.
+
+`upup.timer` runs `upup_auto` once a day, catching up at boot if the machine
+was off. It updates the tools that need no root: cargo crates, rustup, espup,
+Pi, uv tools, and herdr. T3 Code and Codex are left out, because their updates
+restart background services and can interrupt running agent sessions. It then
+checks for repo and AUR updates (`checkupdates` from `pacman-contrib` and
+`paru -Qua`). If there are updates, failures, or a pending reboot, it shows a
+notification; click **Run upup** to open Ghostty with the full `upup`, which
+asks for the sudo password. Enable it after linking with `dot`:
+
+```bash
+systemctl --user daemon-reload
+systemctl --user enable --now upup.timer
+```
+
+Check the next run with `systemctl --user list-timers upup.timer`, start one
+now with `systemctl --user start upup`, and read its output with
+`journalctl --user -u upup`.
+
 ## DNS
 
 Use `systemd-resolved` so Tailscale MagicDNS and NetworkManager VPN split DNS

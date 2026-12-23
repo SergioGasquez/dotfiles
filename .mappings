@@ -27,6 +27,7 @@
 # Fish
 "common/shell/config.fish" = "$HOME/.config/fish/config.fish"
 "linux/shell/platform.fish" = "$HOME/.config/fish/conf.d/platform.fish"
+"common/shell/upup.fish" = "$HOME/.config/fish/conf.d/upup.fish"
 "common/shell/aliases.fish" = "$HOME/.config/fish/aliases.fish"
 "common/shell/espup_env.fish" = "$HOME/.config/fish/conf.d/espup_env.fish"
 "common/shell/esprs.fish" = "$HOME/.config/fish/functions/esprs.fish"
@@ -63,11 +64,15 @@
 # Wayland
 "linux/environment.d/wayland.conf" = "$HOME/.config/environment.d/wayland.conf"
 "linux/spotify/spotify-flags.conf" = "$HOME/.config/spotify-flags.conf"
+# systemd user units
+"linux/systemd/upup.service" = "$HOME/.config/systemd/user/upup.service"
+"linux/systemd/upup.timer" = "$HOME/.config/systemd/user/upup.timer"
 
 [darwin]
 # Fish
 "common/shell/config.fish" = "$HOME/.config/fish/config.fish"
 "mac-os/shell/platform.fish" = "$HOME/.config/fish/conf.d/platform.fish"
+"common/shell/upup.fish" = "$HOME/.config/fish/conf.d/upup.fish"
 "common/shell/aliases.fish" = "$HOME/.config/fish/aliases.fish"
 "common/shell/espup_env.fish" = "$HOME/.config/fish/conf.d/espup_env.fish"
 "common/shell/esprs.fish" = "$HOME/.config/fish/functions/esprs.fish"

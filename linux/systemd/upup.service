@@ -1,0 +1,10 @@
+[Unit]
+Description=Update user tools and notify about system updates (upup_auto)
+
+[Service]
+Type=oneshot
+ExecCondition=/usr/bin/nm-online --quiet --timeout=120
+ExecStart=/usr/bin/fish -c upup_auto
+Nice=10
+IOSchedulingClass=idle
+TimeoutStartSec=1h

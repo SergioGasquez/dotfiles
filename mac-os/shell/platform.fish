@@ -3,16 +3,16 @@
 # Brew
 /opt/homebrew/bin/brew shellenv | source
 
+# Shared steps (__upup_step, upup_tools, upup_apps) live in conf.d/upup.fish
 function upup
-    brew update; or return
-    brew upgrade --yes; or return
+    __upup_step brew-update brew update
+    __upup_step brew-upgrade brew upgrade --yes
     # Defined by dotfiles-media_server on the media server host.
     if functions -q media_server_update
-        media_server_update; or return
+        __upup_step media-server media_server_update
     end
-    yes | cargo install-update -a -g; or return
-    yes | rustup update; or return
-    yes | espup update; or return
-    yes | pi update --all; or return
-    comp
+    upup_tools
+    upup_apps
+    __upup_step completions comp
+    __upup_summary
 end

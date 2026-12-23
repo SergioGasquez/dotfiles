@@ -60,6 +60,17 @@ repository root:
    dot -v check
    ```
 
+### Updates
+
+Run `upup` in Fish to update everything. On Linux it updates pacman and AUR
+packages (paru), removes orphaned dependencies, and updates global npm packages
+and firmware (fwupd). On macOS it updates Homebrew packages. On both it then
+updates the cargo crates, rustup, espup, Pi and its extensions, uv tools,
+herdr, T3 Code, and Codex, and regenerates the Fish completions. Every step
+runs even if an earlier one fails, and the failed steps are listed at the end.
+The shared steps are in `common/shell/upup.fish`. Linux also runs part of it
+daily from a timer (see [Updates](linux#updates)).
+
 ### herdr
 
 [`common/herdr/config.toml`](common/herdr/config.toml) is managed at
