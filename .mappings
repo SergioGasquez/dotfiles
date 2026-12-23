@@ -21,6 +21,7 @@
 "common/zed/tasks.json" = "$APPDATA/Zed/tasks.json"
 # VS Code
 "common/vscode/keybindings.json" = "$APPDATA/Code/User/keybindings.json"
+"common/cursor/tasks.json" = "$APPDATA/Code/User/tasks.json"
 
 [linux]
 # Fish
