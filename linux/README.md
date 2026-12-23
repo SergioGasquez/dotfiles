@@ -34,7 +34,7 @@ curl -fsSL https://releases.herdr.dev/app/install.sh | sh
 keeps herdr-core current, and rerunning its installer updates the app.
 
 - IDE:
-  - [Zed](https://zed.dev/) as the default IDE, with [Cursor](https://www.cursor.com/) also installed
+  - [Zed](https://zed.dev/) as the default IDE, with [Cursor](https://www.cursor.com/) and [VS Code](https://code.visualstudio.com/) also installed
   - Terminal is also using Starship and Fish
 
 ![Cursor and Zed](assets/vscode.png)
@@ -78,6 +78,9 @@ sudo systemctl enable --now systemd-resolved
 sudo ln -sf /run/systemd/resolve/stub-resolv.conf /etc/resolv.conf
 sudo systemctl restart NetworkManager tailscaled
 ```
+
+Keep `dhcpcd` disabled (`sudo systemctl disable --now dhcpcd`): NetworkManager
+already handles DHCP, and `dhcpcd` overwrites `/etc/resolv.conf`.
 
 Check per-link DNS with `resolvectl dns`. If the DHCP-provided DNS servers are
 in `100.64.0.0/10`, Tailscale blocks them. In that case, set the connection's
