@@ -17,3 +17,50 @@ function upup
     __upup_step completions comp
     __upup_summary
 end
+
+# Runs from the dotfiles.upup launch agent at login and every hour, and calls
+# upup_auto once per day. Without a network it leaves the day unmarked, so the
+# next check tries again.
+function upup_daily
+    set -l stamp ~/.local/state/upup/last-run
+    set -l today (date +%F)
+    test "$(cat $stamp 2>/dev/null)" = $today; and return
+    # Wait up to 2 minutes for the network, e.g. right after login
+    curl -s -o /dev/null --max-time 10 --retry 12 --retry-delay 10 --retry-max-time 120 --retry-all-errors https://github.com
+    or return 0
+    mkdir -p (dirname $stamp); and echo $today >$stamp; or return
+    upup_auto &>~/Library/Logs/upup.log
+end
+
+# Pulls the dotfiles and updates the formulae and user-level tools, then offers
+# the full interactive upup if a cask update, which can ask for the password or
+# quit its app, is ready or a step failed.
+function upup_auto
+    __upup_step dotfiles upup_dotfiles
+    __upup_step brew-update brew update
+    __upup_step brew-formulae brew upgrade --formula --yes
+    upup_tools
+    set -l failed $__upup_failed
+    set -e __upup_failed
+
+    set -l body
+    set -l casks (brew outdated --cask --quiet)
+    set -q casks[1]
+    and set -a body "App updates are ready: $(string join ', ' $casks)."
+    set -q failed[1]
+    and set -a body "Failed: $failed. See ~/Library/Logs/upup.log."
+
+    set -q body[1]; and __upup_offer "$body"
+    not set -q failed[1]
+end
+
+# Asks whether to open Ghostty with the full upup. The dialog waits for an
+# answer, and launchd starts no other run meanwhile.
+function __upup_offer -a body
+    set -l answer (osascript -e 'on run argv
+        display dialog (item 1 of argv) with title "upup" buttons {"Later", "Run upup"} default button "Later"
+    end run' -- $body)
+    if test "$answer" = "button returned:Run upup"
+        open -na Ghostty --args -e (status fish-path) -c 'upup; read -P "Press Enter to close "'
+    end
+end

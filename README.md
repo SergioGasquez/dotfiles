@@ -71,8 +71,9 @@ packages and firmware (fwupd). On macOS it updates Homebrew packages. On both it
 updates the cargo crates, rustup, espup, Pi and its extensions, uv tools,
 herdr, T3 Code, and Codex, and regenerates the Fish completions. Every step
 runs even if an earlier one fails, and the failed steps are listed at the end.
-The shared steps are in `common/shell/upup.fish`. Linux also runs part of it
-daily from a timer (see [Updates](linux#updates)).
+The shared steps are in `common/shell/upup.fish`. Part of it also runs daily,
+from a systemd timer on [Linux](linux#updates) and a launch agent on
+[macOS](mac-os#updates).
 
 ### herdr
 

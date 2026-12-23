@@ -100,3 +100,5 @@
 "common/zed/settings.json" = "$HOME/.config/zed/settings.json"
 "common/zed/keymap.json" = "$HOME/.config/zed/keymap.json"
 "common/zed/tasks.json" = "$HOME/.config/zed/tasks.json"
+# launchd user agents
+"mac-os/launchd/dotfiles.upup.plist" = "$HOME/Library/LaunchAgents/dotfiles.upup.plist"

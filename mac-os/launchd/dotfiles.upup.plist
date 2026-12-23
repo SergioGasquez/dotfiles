@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Daily upup, like linux/systemd/upup.timer. launchd skips calendar runs
+     missed while the Mac is off, so this checks at login and every hour, and
+     upup_daily (platform.fish) does the work once per day. -->
+<plist version="1.0">
+<dict>
+	<key>Label</key>
+	<string>dotfiles.upup</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>/opt/homebrew/bin/fish</string>
+		<string>-c</string>
+		<string>upup_daily</string>
+	</array>
+	<key>RunAtLoad</key>
+	<true/>
+	<key>StartInterval</key>
+	<integer>3600</integer>
+	<key>ProcessType</key>
+	<string>Background</string>
+</dict>
+</plist>

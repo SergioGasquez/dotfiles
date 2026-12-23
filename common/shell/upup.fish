@@ -44,7 +44,9 @@ function upup_tools
     type -q espup; and __upup_step espup __upup_yes espup update
     type -q pi; and __upup_step pi __upup_yes pi update --all
     type -q uv; and __upup_step uv uv tool upgrade --all
-    type -q herdr; and __upup_step herdr herdr update
+    # Homebrew's herdr refuses to update itself; `brew upgrade` covers it
+    type -q herdr; and not string match -q '/opt/homebrew/*' (command -s herdr)
+    and __upup_step herdr herdr update
 end
 
 # Apps whose update restarts a background service and can interrupt running

@@ -51,3 +51,32 @@ Run these commands in Bash. The repository is installed at `$HOME/.dotfiles`.
    done < packages
    ```
 5. Continue with the [Linux and macOS setup](../README.md#linux-and-macos-setup).
+
+## Updates
+
+The `dotfiles.upup` launch agent runs `upup_auto` once a day. It checks at login
+and every hour, so a day missed while the Mac was off or offline is caught up
+once, however many days have passed. It pulls and links the dotfiles, then
+updates what needs no password: Homebrew formulae (herdr included), cargo
+crates, rustup, espup, Pi, and uv tools. Casks are left out because they can ask for the
+password or quit their app, and T3 Code and Codex because updating them can
+interrupt running agent sessions. If cask updates are ready or a step failed, a
+dialog asks what to do; **Run upup** opens Ghostty with the full
+[`upup`](../README.md#updates), which asks for the password when it needs it.
+Enable it after linking with `dot`:
+
+```bash
+launchctl bootstrap "gui/$(id -u)" ~/Library/LaunchAgents/dotfiles.upup.plist
+```
+
+This starts the first run right away. Check the agent with
+`launchctl print "gui/$(id -u)/dotfiles.upup"`, read the last run's output in
+`~/Library/Logs/upup.log`, and run it again now with:
+
+```bash
+rm -f ~/.local/state/upup/last-run
+launchctl kickstart "gui/$(id -u)/dotfiles.upup"
+```
+
+To turn it off, run `launchctl bootout "gui/$(id -u)/dotfiles.upup"` and
+`launchctl disable "gui/$(id -u)/dotfiles.upup"`.
