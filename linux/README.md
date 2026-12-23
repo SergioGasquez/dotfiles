@@ -67,6 +67,24 @@ in Bash. The repository is installed at `$HOME/.dotfiles`.
    ```
 5. Continue with the [Linux and macOS setup](../README.md#linux-and-macos-setup).
 
+## Wayland
+
+GNOME runs on Wayland. Two managed files keep apps off XWayland:
+
+- `~/.config/environment.d/wayland.conf` sets
+  `ELECTRON_OZONE_PLATFORM_HINT=auto`, so Electron apps (Cursor, VS Code,
+  ChatGPT, Rambox, T3 Code) run natively. It applies after logging out and
+  back in.
+- `~/.config/spotify-flags.conf` passes the Ozone Wayland flags to Spotify,
+  which ignores the Electron variable. It applies the next time Spotify starts.
+
+Run `xlsclients` to list the apps still using XWayland.
+
+`xdg-desktop-portal-gnome` handles screen sharing (OBS, browser meetings) and
+file pickers. `ydotool` replaces `xdotool` for scripted typing and clicks. Its
+daemon needs write access to `/dev/uinput`; start it with
+`systemctl --user enable --now ydotool`.
+
 ## DNS
 
 Use `systemd-resolved` so Tailscale MagicDNS and NetworkManager VPN split DNS

@@ -60,6 +60,9 @@
 "common/cursor/tasks.json" = ["$HOME/.config/Cursor/User/tasks.json", "$HOME/.config/Code/User/tasks.json"]
 # VS Code
 "common/vscode/keybindings.json" = "$HOME/.config/Code/User/keybindings.json"
+# Wayland
+"linux/environment.d/wayland.conf" = "$HOME/.config/environment.d/wayland.conf"
+"linux/spotify/spotify-flags.conf" = "$HOME/.config/spotify-flags.conf"
 
 [darwin]
 # Fish
