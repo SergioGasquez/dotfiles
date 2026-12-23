@@ -17,7 +17,8 @@
 	<true/>
 	<key>StartInterval</key>
 	<integer>3600</integer>
-	<key>ProcessType</key>
-	<string>Background</string>
+	<!-- Not ProcessType Background: it throttles downloads until they time out -->
+	<key>Nice</key>
+	<integer>10</integer>
 </dict>
 </plist>

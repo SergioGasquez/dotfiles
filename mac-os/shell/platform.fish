@@ -26,19 +26,23 @@ function upup_daily
     set -l today (date +%F)
     test "$(cat $stamp 2>/dev/null)" = $today; and return
     # Wait up to 2 minutes for the network, e.g. right after login
-    curl -s -o /dev/null --max-time 10 --retry 12 --retry-delay 10 --retry-max-time 120 --retry-all-errors https://github.com
+    curl -s --head -o /dev/null --max-time 10 --retry 12 --retry-delay 10 --retry-max-time 120 --retry-all-errors https://github.com
     or return 0
     mkdir -p (dirname $stamp); and echo $today >$stamp; or return
     upup_auto &>~/Library/Logs/upup.log
 end
 
-# Pulls the dotfiles and updates the formulae and user-level tools, then offers
-# the full interactive upup if a cask update, which can ask for the password or
-# quit its app, is ready or a step failed.
+# Pulls the dotfiles and updates the formulae, media server apps (on its host)
+# and user-level tools, then offers the full interactive upup if a cask update,
+# which can ask for the password or quit its app, is ready or a step failed.
 function upup_auto
     __upup_step dotfiles upup_dotfiles
     __upup_step brew-update brew update
     __upup_step brew-formulae brew upgrade --formula --yes
+    # Defined by dotfiles-media_server on the media server host.
+    if functions -q media_server_update
+        __upup_step media-server media_server_update
+    end
     upup_tools
     set -l failed $__upup_failed
     set -e __upup_failed
@@ -54,13 +58,13 @@ function upup_auto
     not set -q failed[1]
 end
 
-# Asks whether to open Ghostty with the full upup. The dialog waits for an
-# answer, and launchd starts no other run meanwhile.
+# Asks whether to open Ghostty with the full upup. launchd starts no other run
+# while the dialog is open, so it closes after 12 hours to not block the next day.
 function __upup_offer -a body
     set -l answer (osascript -e 'on run argv
-        display dialog (item 1 of argv) with title "upup" buttons {"Later", "Run upup"} default button "Later"
+        display dialog (item 1 of argv) with title "upup" buttons {"Later", "Run upup"} default button "Later" giving up after 43200
     end run' -- $body)
-    if test "$answer" = "button returned:Run upup"
+    if string match -q 'button returned:Run upup*' -- $answer
         open -na Ghostty --args -e (status fish-path) -c 'upup; read -P "Press Enter to close "'
     end
 end

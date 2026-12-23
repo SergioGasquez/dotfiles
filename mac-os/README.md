@@ -58,10 +58,14 @@ The `dotfiles.upup` launch agent runs `upup_auto` once a day. It checks at login
 and every hour, so a day missed while the Mac was off or offline is caught up
 once, however many days have passed. It pulls and links the dotfiles, then
 updates what needs no password: Homebrew formulae (herdr included), cargo
-crates, rustup, espup, Pi, and uv tools. Casks are left out because they can ask for the
-password or quit their app, and T3 Code and Codex because updating them can
-interrupt running agent sessions. If cask updates are ready or a step failed, a
-dialog asks what to do; **Run upup** opens Ghostty with the full
+crates, rustup, espup, Pi, and uv tools. On the media server it also runs
+`media_server_update` from
+[dotfiles-media_server](https://github.com/SergioGasquez/dotfiles-media_server),
+which updates the media apps, including their casks. Other casks are left out
+because they can ask for the password or quit their app, and T3 Code and Codex
+because updating them can interrupt running agent sessions. If cask updates are
+ready or a step failed, a dialog asks what to do and closes after 12 hours
+without an answer; **Run upup** opens Ghostty with the full
 [`upup`](../README.md#updates), which asks for the password when it needs it.
 Enable it after linking with `dot`:
 
