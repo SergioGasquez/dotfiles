@@ -100,7 +100,9 @@ The [`my-main`](common/herdr-app/layouts/my-main.json) layout and its
 [mods](common/herdr-app/mods) are linked too. They are clones of Herdr's shipped
 mods, so they don't get Herdr's updates to the originals:
 
-- `zed-tabs`: the tab bar, plus the `files` and `changes` key commands.
+- `zed-tabs`: the tab bar, plus the `files` and `changes` key commands. Changes
+  opens as wide as the terminal so diff lines fit; Files and Changes each keep
+  their own dragged width.
 - `zed-files`: the Files panel with Zed's VSCode Dark Modern syntax colors,
   rendered Markdown (with a Source switch) and image previews. Local text files
   are editable: `Cmd+S` (`Ctrl+S` on Linux) or Save writes them, and Discard
@@ -120,8 +122,10 @@ mods, so they don't get Herdr's updates to the originals:
   shows twice.
 
 Herdr doesn't notice edits made through the linked mod folders; switch to
-another layout and back (`Cmd+Shift+L`, `Ctrl+Shift+L` on Linux) to reload
-them. Herdr only loads icons and images from inside `~/.config/herdr-app`, so
+another layout and back to reload them:
+`herdr-app do layout.switch --name main && herdr-app do layout.switch --name my-main`.
+`Cmd+Shift+L` (`Ctrl+Shift+L` on Linux) cycles through every layout, so it
+only comes back to `my-main` after a full cycle. Herdr only loads icons and images from inside `~/.config/herdr-app`, so
 the linked mods use the shipped mods' icons, and `zed-files` previews an image
 from a copy in Herdr's `data/` folder. Herdr writes `gpui-kit.d.ts` and
 `jsconfig.json` into each mod folder; they are ignored. Herdr keeps runtime

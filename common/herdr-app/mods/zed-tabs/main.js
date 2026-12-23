@@ -6,6 +6,9 @@ import { spaces, panes, run, openOverlay, theme, window, shared, layout, setting
 // toggle the side panel like the Files and Changes buttons, as Zed's project
 // and Git panel shortcuts do.
 const PANELS = ["files", "changes"];
+// Files and Changes share the panel column but not its width: Changes opens as wide
+// as the terminal so side-by-side diff lines fit. A dragged width is kept per panel.
+const WIDTHS = { files: { px: 368 }, changes: { weight: 1 } };
 
 function find(node, id) {
   if (node?.id === id) return node;
@@ -20,6 +23,7 @@ export default class Tabs extends View {
   init(_props, cx) {
     this.pressed = null;
     this.panels = JSON.parse(localStorage.getItem("panels") ?? "{}");
+    this.widths = JSON.parse(localStorage.getItem("widths") ?? "{}");
     cx.spawn(async (cx) => {
       for (;;) {
         const id = await nextCommand();
@@ -31,8 +35,20 @@ export default class Tabs extends View {
 
   togglePanel(id) {
     const root = layout(), panel = find(root, "panel"), body = find(root, "panel-body");
-    if (panel && !panel.hidden && body?.active === id) run("layout.hide", { id: "panel" });
-    else { run("layout.select", { stack: "panel-body", child: id }); run("layout.show", { id: "panel" }); }
+    this.showPanel(panel && !panel.hidden && body?.active === id ? null : id);
+  }
+
+  // Shows panel `id` at its width, or hides the panel when `id` is null.
+  showPanel(id) {
+    const root = layout(), panel = find(root, "panel"), body = find(root, "panel-body");
+    if (panel && !panel.hidden && body?.active) {
+      this.widths[body.active] = panel.size;
+      localStorage.setItem("widths", JSON.stringify(this.widths));
+    }
+    if (!id) { run("layout.hide", { id: "panel" }); return; }
+    run("layout.select", { stack: "panel-body", child: id });
+    run("layout.resize", { id: "panel", ...(this.widths[id] ?? WIDTHS[id]) });
+    run("layout.show", { id: "panel" });
   }
 
   // The side panel is remembered per space: switching shows that space's choice
@@ -47,8 +63,7 @@ export default class Tabs extends View {
         const stored = this.panels[space.id] ?? null, want = enabled.includes(stored) ? stored : null;
         if (want !== now) {
           this.pending = { want, until: Date.now() + 1000 };
-          if (want) { run("layout.select", { stack: "panel-body", child: want }); run("layout.show", { id: "panel" }); }
-          else run("layout.hide", { id: "panel" });
+          this.showPanel(want);
           return;
         }
       }
